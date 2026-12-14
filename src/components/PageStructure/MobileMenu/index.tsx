@@ -17,6 +17,7 @@ export default function MobileMenu() {
     <div className="md:hidden flex w-full relative z-9 items-center -translate-y-3">
       <div className="flex gap-8 items-center justify-center w-1/2 pr-5">
         <Link
+          prefetch={false}
           aria-label="Home"
           className={`${iconClasses} ${pathName === '/' ? 'text-primary' : 'text-text-color'}`}
           href={routes.explore}
@@ -24,6 +25,7 @@ export default function MobileMenu() {
           {HomeIcon}
         </Link>
         <Link
+          prefetch={false}
           aria-label="Playlists"
           className={`${iconClasses} ${pathName.includes(routes.playlists) ? 'text-primary' : 'text-text-color'}`}
           href={routes.playlists}
@@ -34,6 +36,7 @@ export default function MobileMenu() {
 
       <div className="flex gap-8 justify-center items-center w-1/2 pl-5">
         <Link
+          prefetch={false}
           aria-label="Profile"
           className={`${iconClasses} ${pathName.includes(routes.profile) ? 'text-primary' : 'text-text-color'}`}
           href={routes.profile}
@@ -41,6 +44,7 @@ export default function MobileMenu() {
           {UserIcon}
         </Link>
         <Link
+          prefetch={false}
           aria-label="Settings"
           className={`${iconClasses} ${pathName.includes(routes.settings) ? 'text-primary' : 'text-text-color'}`}
           href={routes.settings}
