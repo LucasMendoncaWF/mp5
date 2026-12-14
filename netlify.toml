@@ -6,12 +6,17 @@
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
-# Site-wide per-IP rate limit (Netlify's documented "protect your whole site" rule).
-# from/to resolve to the same path, so the rule never redirects: it only carries the limit.
+# Site-wide per-IP rate limit (Netlify's "protect your whole site" rule).
+# status 200 + force makes it a same-path rewrite (like the documented
+# "/admin/* /admin/:splat 200!" pattern): the page is served as-is and the rule
+# only carries the limit. Without status it defaults to a 301 to itself, which
+# loops on every Next.js page.
 # Static assets count too, so the limit leaves room for a first page load (~40 requests).
 [[redirects]]
   from = "/*"
   to = "/:splat"
+  status = 200
+  force = true
   [redirects.rate_limit]
     window_limit = 100
     window_size = 60
