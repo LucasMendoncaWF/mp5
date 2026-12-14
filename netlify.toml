@@ -9,16 +9,20 @@
 # next/image -> Netlify Image CDN. These are the same rules @netlify/plugin-nextjs
 # adds (dist/build/image-cdn.js), repeated here because the plugin appends its rules
 # after ours and the "/*" rule below would otherwise catch /_next/image first (400s).
+# They need force = true: the forced "/*" rule wins over unforced rules even when
+# those are listed first (observed on the live site).
 [[redirects]]
   from = "/_next/image"
   query = { url = ":url", w = ":width", q = ":quality" }
   to = "/.netlify/images?url=:url&w=:width&q=:quality"
   status = 200
+  force = true
 
 [[redirects]]
   from = "/_next/image"
   to = "/.netlify/images"
   status = 200
+  force = true
 
 # Site-wide per-IP rate limit (Netlify's "protect your whole site" rule).
 # status 200 + force makes it a same-path rewrite (like the documented
