@@ -5,3 +5,14 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# Site-wide per-IP rate limit (Netlify's documented "protect your whole site" rule).
+# from/to resolve to the same path, so the rule never redirects: it only carries the limit.
+# Static assets count too, so the limit leaves room for a first page load (~40 requests).
+[[redirects]]
+  from = "/*"
+  to = "/:splat"
+  [redirects.rate_limit]
+    window_limit = 100
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
