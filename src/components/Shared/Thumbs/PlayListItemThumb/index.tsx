@@ -31,7 +31,11 @@ export default function PlaylistThumbItem({ playlist }: { playlist: PlaylistMode
 
   return (
     <div className="py-2 md:px-4 px-2 2xl:w-1/3 w-1/2 aspect-square" onMouseLeave={onCloseMenu}>
-      <Link aria-label="Playlist Details" href={`${routes.playlists}/${playlist.id}`}>
+      <Link
+        prefetch={false}
+        aria-label="Playlist Details"
+        href={`${routes.playlists}/${playlist.id}`}
+      >
         <div
           className="link-hover relative text-text-color h-full w-full  bg-primary bg-center bg-no-repeat bg-cover flex-wrap items-end flex"
           style={{

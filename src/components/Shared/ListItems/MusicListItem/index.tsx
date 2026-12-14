@@ -22,6 +22,7 @@ export default function MusicListItem({ track, hasDragIcon, onRemove }: Props) {
         <PlayButton track={track} isSingleTrack />
         <div className="ml-2 w-[70%] line-clamp-1">
           <Link
+            prefetch={false}
             aria-label="Music Details"
             className="cursor-pointer hover:underline"
             href={`${routes.track}/${track.id}`}

@@ -26,6 +26,7 @@ export default function PlaylistItem({ playlist, isSidebar, isAlternate }: Props
           </div>
         )}
         <Link
+          prefetch={false}
           aria-label="Playlist details"
           href={`${routes.playlists}/${playlist.id}`}
           className="dark:opacity-80 hover:opacity-60 transition text-text-color"

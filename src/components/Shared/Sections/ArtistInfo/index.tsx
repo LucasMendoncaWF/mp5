@@ -28,6 +28,7 @@ export default function ArtistInfo({ user }: { user: TrackUserModel }) {
         <div className="normal-case text-primary font-bold text-xl mb-2">{t('artist')}</div>
         <div className="mb-1 text-xl">
           <Link
+            prefetch={false}
             aria-label="Artist page"
             className="hover:underline"
             href={`${routes.artist}/${user.id}`}

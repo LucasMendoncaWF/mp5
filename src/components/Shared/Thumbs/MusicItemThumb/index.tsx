@@ -12,7 +12,7 @@ import './MusicItemThumb.scss';
 export default function MusicItemThumb({ track }: { track: TrackModel }) {
   return (
     <div className="py-2 md:px-4 px-2">
-      <Link aria-label="Music Details" href={`${routes.track}/${track.id}`}>
+      <Link prefetch={false} aria-label="Music Details" href={`${routes.track}/${track.id}`}>
         <div
           className="link-hover relative text-text-color md:w-70 md:h-70 w-50 h-50 bg-primary bg-center bg-no-repeat bg-cover flex-wrap items-end flex"
           style={{

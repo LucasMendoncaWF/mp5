@@ -8,10 +8,21 @@ interface OptionsRequest {
   data?: any;
 }
 
-export async function getBaseUrl() {
-  const { data } = await axios.get('https://api.audius.co');
-  const firstUrl = data.data[0];
-  return firstUrl;
+// Cached per warm function instance, so each request doesn't pay an extra round trip to Audius.
+const BASE_URL_TTL_MS = 10 * 60 * 1000;
+let cachedBaseUrl: { promise: Promise<string>; expiresAt: number } | null = null;
+
+export function getBaseUrl(): Promise<string> {
+  if (cachedBaseUrl && cachedBaseUrl.expiresAt > Date.now()) {
+    return cachedBaseUrl.promise;
+  }
+
+  const promise = axios.get('https://api.audius.co').then(({ data }) => data.data[0] as string);
+  cachedBaseUrl = { promise, expiresAt: Date.now() + BASE_URL_TTL_MS };
+  promise.catch(() => {
+    if (cachedBaseUrl?.promise === promise) cachedBaseUrl = null;
+  });
+  return promise;
 }
 
 export async function makeRequest(endpoint: string, options: OptionsRequest = { method: 'GET' }) {
