@@ -15,8 +15,8 @@ export const config = {
     '/robots.txt',
   ],
   rateLimit: {
-    windowLimit: 120,
-    windowSize: 60,
+    windowLimit: 60,
+    windowSize: 180,
     aggregateBy: ['ip', 'domain'],
   },
 };
