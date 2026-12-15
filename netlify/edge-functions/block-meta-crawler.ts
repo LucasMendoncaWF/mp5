@@ -5,6 +5,10 @@
 const META_CRAWLER = /meta-externalagent/i;
 
 export default (request: Request) => {
+  // Let it read robots.txt (Disallow: /) so it learns to stop crawling, instead of only
+  // getting errors and retrying its URL list.
+  if (new URL(request.url).pathname === '/robots.txt') return;
+
   if (META_CRAWLER.test(request.headers.get('user-agent') ?? '')) {
     return new Response('Forbidden', { status: 403 });
   }
